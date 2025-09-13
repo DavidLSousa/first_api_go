@@ -1,0 +1,38 @@
+# Binários gerados
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+/api
+
+# Pastas de build e temporários
+/bin/
+/build/
+/dist/
+/tmp/
+/coverage.out
+
+# Dependências (se usar vendor)
+vendor/
+
+# Arquivos de configuração sensíveis
+.env
+.env.*
+*.local
+
+# Logs
+*.log
+
+# Docker/infra
+/certbot/
+/nginx/conf.d/
+/nginx/nginx.conf
+
+# IDEs e editores
+.vscode/
+.idea/
+*.swp
+*.swo
