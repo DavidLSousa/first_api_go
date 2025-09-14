@@ -36,3 +36,5 @@ vendor/
 .idea/
 *.swp
 *.swo
+
+notas.md
