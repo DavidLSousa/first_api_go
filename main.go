@@ -1,6 +1,7 @@
 package main
 
 import (
+	"first_api/auth"
 	"first_api/routes"
 	"os"
 
@@ -16,8 +17,20 @@ func main() {
 		panic(err)
 	}
 
-	routes.SetupRoutes(app)
+	authHandlers := buildAuthModule()
+
+	allHandlers := routes.Handlers{
+		Auth: authHandlers,
+	}
+
+	routes.SetupRoutes(app, allHandlers)
 
 	port := os.Getenv("PORT")
 	app.Run(":" + port)
+}
+
+func buildAuthModule() *auth.Controller {
+	authRepo := auth.NewRepository()
+	authService := auth.NewService(authRepo)
+	return auth.NewController(authService)
 }

@@ -4,8 +4,14 @@ import (
 	"first_api/pkg/errors"
 )
 
-func RegisterRepository(dto RegisterDTO) (*AuthResponseDTO, error) {
-	// Mock: simula verificação de usuário existente
+type repository struct {
+}
+
+func NewRepository() Repository {
+	return &repository{}
+}
+
+func (r *repository) Register(dto RegisterDTO) (*AuthResponseDTO, error) {
 	if dto.Email == "exists@example.com" {
 		return nil, errors.New(409, "Usuário já existe")
 	}
@@ -20,8 +26,7 @@ func RegisterRepository(dto RegisterDTO) (*AuthResponseDTO, error) {
 	return &user, nil
 }
 
-func LoginRepository(dto LoginDTO) (*AuthResponseDTO, error) {
-	// Mock: simula login incorreto
+func (r *repository) Login(dto LoginDTO) (*AuthResponseDTO, error) {
 	if dto.Email != "user@example.com" || dto.Password != "123456" {
 		return nil, errors.New(401, "Email ou senha inválidos")
 	}
@@ -36,7 +41,6 @@ func LoginRepository(dto LoginDTO) (*AuthResponseDTO, error) {
 	return &user, nil
 }
 
-func LogoutRepository(userId string) error {
-	// Mock: apenas retorna nil
+func (r *repository) Logout(userId string) error {
 	return nil
 }

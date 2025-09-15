@@ -8,14 +8,19 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func SetupRoutes(r *gin.Engine) {
+type Handlers struct {
+	Auth *auth.Controller
+	// Cards *cards.Controller
+}
+
+func SetupRoutes(r *gin.Engine, handlers Handlers) {
 
 	authRoutes := r.Group("/api/v1/auth")
 	authRoutes.Use()
 	{
-		authRoutes.POST("/login", auth.Login)
-		authRoutes.POST("/register", auth.Register)
-		authRoutes.POST("/logout", auth.Logout)
+		authRoutes.POST("/login", handlers.Auth.Login)
+		authRoutes.POST("/register", handlers.Auth.Register)
+		authRoutes.POST("/logout", handlers.Auth.Logout)
 	}
 
 	cardRoutes := r.Group("/api/v1/card")
