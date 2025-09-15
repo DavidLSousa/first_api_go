@@ -2,6 +2,7 @@ package main
 
 import (
 	"first_api/auth"
+	"first_api/cards"
 	"first_api/routes"
 	"os"
 
@@ -18,9 +19,11 @@ func main() {
 	}
 
 	authHandlers := buildAuthModule()
+	cardsHandlers := buildCardsModule()
 
 	allHandlers := routes.Handlers{
-		Auth: authHandlers,
+		Auth:  authHandlers,
+		Cards: cardsHandlers,
 	}
 
 	routes.SetupRoutes(app, allHandlers)
@@ -33,4 +36,10 @@ func buildAuthModule() *auth.Controller {
 	authRepo := auth.NewRepository()
 	authService := auth.NewService(authRepo)
 	return auth.NewController(authService)
+}
+
+func buildCardsModule() *cards.Controller {
+	cardsRepo := cards.NewRepository()
+	cardsService := cards.NewService(cardsRepo)
+	return cards.NewController(cardsService)
 }

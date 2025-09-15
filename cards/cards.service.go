@@ -1,55 +1,41 @@
 package cards
 
-import "first_api/pkg/errors"
-
-func GetCardsService() ([]*CardDTO, *errors.AppError) {
-	cards, err := GetCardsRepository()
-	if err != nil {
-		return nil, err
-	}
-	return cards, nil
+type service struct {
+	repo Repository
 }
 
-func GetCardByIDService(id string) (*CardDTO, *errors.AppError) {
-	card, err := GetCardByIDRepository(id)
-	if err != nil {
-		return nil, err
-	}
-	return card, nil
+func NewService(repo Repository) Service {
+	return &service{repo: repo}
 }
 
-func CreateCardService(card CardDTO) (*CardDTO, *errors.AppError) {
-	newCard, err := CreateCardRepository(card)
-	if err != nil {
-		return nil, err
-	}
-	return newCard, nil
+func (s *service) GetCards() ([]*CardDTO, error) {
+	return s.repo.GetCards()
 }
 
-func UpdateCardService(card CardDTO) (*CardDTO, *errors.AppError) {
-	updatedCard, err := UpdateCardRepository(card)
-	if err != nil {
-		return nil, err
-	}
-	return updatedCard, nil
+func (s *service) GetCardByID(id string) (*CardDTO, error) {
+	return s.repo.GetCardByID(id)
 }
 
-func UpdateManyCardService(cards []CardDTO) ([]*CardDTO, *errors.AppError) {
+func (s *service) CreateCard(card CardDTO) (*CardDTO, error) {
+	return s.repo.CreateCard(card)
+}
+
+func (s *service) UpdateCard(card CardDTO) (*CardDTO, error) {
+	return s.repo.UpdateCard(card)
+}
+
+func (s *service) UpdateManyCards(cards []CardDTO) ([]*CardDTO, error) {
 	var updatedCards []*CardDTO
 	for _, card := range cards {
-		updatedCard, err := UpdateCardRepository(card)
+		updated, err := s.repo.UpdateCard(card)
 		if err != nil {
 			return nil, err
 		}
-		updatedCards = append(updatedCards, updatedCard)
+		updatedCards = append(updatedCards, updated)
 	}
 	return updatedCards, nil
 }
 
-func DeleteCardService(id string) *errors.AppError {
-	err := DeleteCardRepository(id)
-	if err != nil {
-		return err
-	}
-	return nil
+func (s *service) DeleteCard(id string) error {
+	return s.repo.DeleteCard(id)
 }

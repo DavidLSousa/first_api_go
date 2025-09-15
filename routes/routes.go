@@ -9,8 +9,8 @@ import (
 )
 
 type Handlers struct {
-	Auth *auth.Controller
-	// Cards *cards.Controller
+	Auth  *auth.Controller
+	Cards *cards.Controller
 }
 
 func SetupRoutes(r *gin.Engine, handlers Handlers) {
@@ -26,11 +26,11 @@ func SetupRoutes(r *gin.Engine, handlers Handlers) {
 	cardRoutes := r.Group("/api/v1/card")
 	cardRoutes.Use(middlewares.AuthMiddleware())
 	{
-		cardRoutes.GET("/", cards.GetCards)
-		cardRoutes.GET("/:id", cards.GetCardByID)
-		cardRoutes.POST("/", cards.CreateCard)
-		cardRoutes.PUT("/:id", cards.UpdateCard)
-		cardRoutes.PUT("/", cards.UpdateManyCard)
-		cardRoutes.DELETE("/:id", cards.DeleteCard)
+		cardRoutes.GET("/", handlers.Cards.GetCards)
+		cardRoutes.GET("/:id", handlers.Cards.GetCardByID)
+		cardRoutes.POST("/", handlers.Cards.CreateCard)
+		cardRoutes.PUT("/:id", handlers.Cards.UpdateCard)
+		cardRoutes.PUT("/", handlers.Cards.UpdateManyCards)
+		cardRoutes.DELETE("/:id", handlers.Cards.DeleteCard)
 	}
 }
